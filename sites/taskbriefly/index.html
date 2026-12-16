@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#07090e"/>
+<title>TaskBriefly — Your day, together.</title>
+<style>
+:root {
+  --bg:#07090e;
+  --bg2:#0b0f18;
+  --panel:#0f1522;
+  --panel2:#121a2a;
+  --line:rgba(255,255,255,.09);
+  --muted:#9da8b9;
+  --text:#f5f7fb;
+  --blue:#4f7cff;
+  --blue2:#6aa6ff;
+  --cyan:#77ddff;
+  --green:#85f1c7;
+  --shadow:0 28px 90px rgba(0,0,0,.45);
+  --r:34px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(62,113,255,.20), transparent 62%),
+    radial-gradient(800px 560px at -10% 23%, rgba(58,199,255,.10), transparent 58%),
+    linear-gradient(180deg,#07090e 0%,#080b12 45%,#07090e 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Arial,sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 80%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.nav{
+  position:sticky;top:14px;z-index:50;
+  width:min(1180px,calc(100% - 28px));margin:14px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:10px 12px 10px 16px;border:1px solid var(--line);
+  background:rgba(10,13,20,.70);backdrop-filter:blur(24px) saturate(1.3);
+  border-radius:22px;box-shadow:0 10px 35px rgba(0,0,0,.20);
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 25px rgba(58,107,255,.22)}
+.navlinks{display:flex;align-items:center;gap:6px}
+.navlinks a{font-size:13px;color:#c9d0dc;padding:9px 11px;border-radius:12px}
+.navlinks a:hover{background:rgba(255,255,255,.06);color:white}
+.lang{border:1px solid var(--line);background:rgba(255,255,255,.045);color:white;padding:9px 12px;border-radius:12px;cursor:pointer}
+.hero{min-height:calc(100vh - 84px);display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center;padding:74px 0 88px}
+.kicker{display:inline-flex;gap:9px;align-items:center;color:#c7d5ee;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:24px}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 18px var(--cyan)}
+h1{margin:0;font-size:clamp(55px,6.6vw,96px);line-height:.96;letter-spacing:-.065em;font-weight:780;max-width:800px}
+.grad{background:linear-gradient(110deg,#fff 5%,#bfd4ff 45%,#70a1ff 72%,#78e4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,2vw,23px);line-height:1.6;color:#aeb8c8;max-width:690px;margin:28px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:14px;border:1px solid var(--line);font-weight:650;font-size:14px}
+.btn.primary{background:white;color:#07090e;box-shadow:0 12px 40px rgba(255,255,255,.12)}
+.btn.secondary{background:rgba(255,255,255,.045)}
+.proof{display:flex;flex-wrap:wrap;gap:20px;margin-top:38px;color:#94a0b4;font-size:13px}
+.proof span{display:flex;align-items:center;gap:7px}
+.proof b{color:#dfe6f2;font-weight:600}
+.hero-media{position:relative;display:flex;justify-content:center;min-height:650px}
+.poster{
+  width:min(100%,520px);aspect-ratio:1122/1402;border-radius:42px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);
+  transform:perspective(1100px) rotateY(-7deg) rotateX(2deg);
+  background:#0c1220;position:relative;
+}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);border-radius:inherit;pointer-events:none}
+.floatBadge{
+  position:absolute;left:-4px;bottom:66px;padding:14px 17px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(12,17,27,.82);backdrop-filter:blur(20px);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.34);
+  font-size:13px;color:#c8d2e3;
+}
+.floatBadge strong{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.floatBadge2{right:-16px;top:86px;left:auto}
+.section{padding:120px 0}
+.section.tight{padding:88px 0}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#7ea8ff;font-weight:700;margin-bottom:17px}
+.section h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.05em;line-height:1.02;margin:0;max-width:900px}
+.section .lead{font-size:19px;line-height:1.7;color:#a8b3c4;max-width:790px;margin-top:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.manifesto{font-size:clamp(30px,3.4vw,50px);line-height:1.08;letter-spacing:-.045em;margin:0}
+.muted{color:#8f9bad}
+.problem-list{display:grid;gap:1px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--line)}
+.problem{background:#0a0e16;padding:25px 26px;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.problem .n{font-size:12px;color:#6f7d92;margin-top:5px}
+.problem h3{font-size:18px;margin:0 0 7px}
+.problem p{margin:0;color:#8f9bad;line-height:1.55;font-size:14px}
+.product-strip{margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.phone-wrap{position:relative}
+.phone{
+  width:100%;max-width:315px;margin:auto;padding:9px;border-radius:43px;
+  background:linear-gradient(145deg,#323844,#10141b 48%,#3f4651);
+  box-shadow:0 35px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.16);
+  position:relative;
+}
+.phone::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:15px;width:76px;height:22px;border-radius:999px;background:#050609;z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+.screen{border-radius:35px;overflow:hidden;background:#111;aspect-ratio:946/2048}
+.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.phone-caption{text-align:center;margin-top:18px}
+.phone-caption h3{margin:0 0 6px;font-size:17px}
+.phone-caption p{margin:0;color:#8390a3;font-size:13px;line-height:1.55}
+.highlight{
+  margin-top:70px;border-radius:34px;border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(135deg,rgba(53,97,255,.13),rgba(12,15,23,.85) 38%,rgba(30,181,255,.08));
+  padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center;overflow:hidden;position:relative;
+}
+.highlight::before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:rgba(50,110,255,.10);filter:blur(40px);right:-170px;top:-210px}
+.big-number{font-size:clamp(56px,8vw,110px);letter-spacing:-.06em;line-height:.9;font-weight:800;background:linear-gradient(#fff,#7db0ff);-webkit-background-clip:text;color:transparent}
+.cap-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cap{padding:16px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);font-size:14px;color:#c7d0dd}
+.cap small{display:block;color:#738198;margin-top:5px;font-size:12px}
+.collab{
+  min-height:640px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;
+}
+.orbit{position:relative;height:520px}
+.orbit .phone{position:absolute;width:260px;top:34px;right:8%;transform:rotate(5deg)}
+.orbit .device2{
+  position:absolute;width:390px;aspect-ratio:1.28;left:2%;bottom:42px;border-radius:34px;padding:9px;
+  background:linear-gradient(145deg,#313743,#0f131a);box-shadow:var(--shadow);transform:rotate(-5deg)
+}
+.device2 .fake{
+  width:100%;height:100%;border-radius:27px;background:
+  radial-gradient(circle at 25% 30%,rgba(70,124,255,.28),transparent 25%),
+  linear-gradient(160deg,#111829,#080b11 68%);
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.05);overflow:hidden;
+}
+.sync-lines{position:absolute;inset:0;pointer-events:none}
+.arch-shell{margin-top:58px;border:1px solid var(--line);border-radius:32px;background:rgba(10,14,22,.78);overflow:hidden}
+.arch-head{padding:25px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#93a1b6;font-size:13px}
+.arch{padding:52px;display:grid;grid-template-columns:1fr 72px 1fr 72px 1fr;align-items:center;gap:0}
+.node{padding:26px 22px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));min-height:150px}
+.node .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(73,120,255,.13);color:#8fb5ff;margin-bottom:28px}
+.node h3{font-size:18px;margin:0 0 8px}
+.node p{margin:0;color:#8693a7;font-size:13px;line-height:1.55}
+.arrow{height:1px;background:linear-gradient(90deg,rgba(85,136,255,.12),#5e8dff,rgba(85,136,255,.12));position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid #76a2ff;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.arch-footer{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.arch-stat{padding:22px 25px;border-left:1px solid var(--line)}
+.arch-stat:last-child{border-left:0}
+.arch-stat b{font-size:14px;display:block;margin-bottom:5px}
+.arch-stat span{color:#78869b;font-size:12px;line-height:1.45}
+.story{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start}
+.story-line{position:sticky;top:120px}
+.story-line .logoLarge{width:96px;height:96px;border-radius:28px;box-shadow:0 22px 70px rgba(56,101,255,.24)}
+.timeline{position:relative;padding-right:34px}
+.timeline::before{content:"";position:absolute;right:5px;top:12px;bottom:12px;width:1px;background:linear-gradient(#4c7bff,rgba(255,255,255,.08))}
+.step{position:relative;padding:0 0 44px}
+.step::before{content:"";position:absolute;right:-34px;top:7px;width:11px;height:11px;border-radius:50%;background:#6e99ff;box-shadow:0 0 18px rgba(80,132,255,.7)}
+.step small{color:#6f8fc8;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.step h3{font-size:25px;letter-spacing:-.03em;margin:8px 0 10px}
+.step p{margin:0;color:#8f9bad;line-height:1.7;font-size:15px;max-width:670px}
+.footer-cta{padding:120px 0 90px;text-align:center}
+.footer-cta h2{margin:auto;font-size:clamp(52px,7vw,98px);line-height:.96;letter-spacing:-.065em;max-width:1000px}
+.footer-cta p{color:#95a1b3;font-size:18px;line-height:1.65;max-width:660px;margin:26px auto 0}
+.footer{border-top:1px solid var(--line);padding:30px 0 45px;color:#66748a;font-size:12px}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:950px){
+  .navlinks{display:none}
+  .hero,.split,.highlight,.collab,.story{grid-template-columns:1fr}
+  .hero{gap:48px;padding-top:50px}
+  .hero-media{min-height:540px}
+  .poster{max-width:430px;transform:none}
+  .floatBadge{left:10px} .floatBadge2{right:10px}
+  .product-strip{grid-template-columns:1fr;gap:52px}
+  .phone{max-width:300px}
+  .arch{grid-template-columns:1fr;gap:16px;padding:24px}
+  .arrow{width:1px;height:44px;margin:auto;background:linear-gradient(rgba(85,136,255,.12),#5e8dff,rgba(85,136,255,.12))}
+  .arrow::after{right:-3px;top:auto;bottom:-1px;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:6px solid #76a2ff;border-bottom:0}
+  .arch-footer{grid-template-columns:1fr 1fr}
+  .arch-stat{border-bottom:1px solid var(--line)}
+  .orbit{height:570px}
+  .story-line{position:relative;top:0}
+}
+@media(max-width:620px){
+  .wrap{width:min(100% - 26px,1180px)}
+  .nav{top:8px;margin-top:8px}
+  .hero{padding-bottom:64px}
+  h1{font-size:52px}
+  .section{padding:84px 0}
+  .highlight{padding:25px}
+  .cap-list{grid-template-columns:1fr}
+  .hero-media{min-height:470px}
+  .poster{border-radius:28px}
+  .floatBadge{display:none}
+  .arch-footer{grid-template-columns:1fr}
+  .arch-stat{border-left:0}
+  .orbit .phone{width:215px;right:1%}
+  .orbit .device2{width:290px;left:-4%}
+  .footer .wrap{display:block;text-align:center}
+}
+
+/* ===== Layout polish v2: no accidental overlaps, cleaner responsive flow ===== */
+.hero > *,
+.split > *,
+.highlight > *,
+.collab > *,
+.story > *,
+.product-strip > *,
+.arch > * {
+  min-width: 0;
+}
+
+section[id] { scroll-margin-top: 100px; }
+
+.hero {
+  grid-template-columns: minmax(0, 1.03fr) minmax(420px, .97fr);
+  gap: clamp(42px, 5vw, 72px);
+}
+
+/* Keep the hero artwork and its metadata in a clean vertical composition */
+.hero-media {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  justify-items: stretch;
+  align-content: center;
+}
+
+.poster {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 500px);
+  transform: none;
+}
+
+.floatBadge,
+.floatBadge2 {
+  position: static;
+  inset: auto;
+  width: 100%;
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 14px 34px rgba(0,0,0,.24);
+}
+
+.floatBadge2 {
+  right: auto;
+  left: auto;
+  top: auto;
+}
+
+/* Cards and media stay inside their own layout cells */
+.problem-list,
+.highlight,
+.arch-shell,
+.phone-wrap {
+  isolation: isolate;
+}
+
+.problem {
+  grid-template-columns: 42px minmax(0, 1fr);
+}
+
+.product-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 44px);
+}
+
+.phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone-caption {
+  width: min(100%, 330px);
+}
+
+/* Pro decorative glow must never sit above content */
+.highlight::before {
+  z-index: 0;
+  pointer-events: none;
+}
+.highlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cap-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cap {
+  min-height: 108px;
+  overflow-wrap: anywhere;
+}
+
+/* Collaboration visual: devices are intentionally SEPARATED, not layered */
+.collab {
+  grid-template-columns: minmax(0, .95fr) minmax(460px, 1.05fr);
+  gap: clamp(44px, 6vw, 84px);
+  padding: 76px 0;
+  min-height: 0;
+}
+
+.orbit {
+  height: auto;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(200px, .85fr);
+  gap: 22px;
+  align-items: center;
+  position: relative;
+}
+
+.orbit .phone,
+.orbit .device2 {
+  position: relative;
+  inset: auto;
+  top: auto;
+  right: auto;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: 100%;
+}
+
+.orbit .phone {
+  max-width: 250px;
+  justify-self: center;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.orbit .device2 {
+  max-width: 390px;
+  justify-self: stretch;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sync-lines {
+  display: none;
+}
+
+/* Architecture remains readable at narrower desktop widths */
+.arch {
+  grid-template-columns: minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.node {
+  min-height: 176px;
+  overflow-wrap: anywhere;
+}
+
+.arch-footer {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+
+.arch-stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Story copy never collides with the timeline */
+.story {
+  grid-template-columns: minmax(280px,.72fr) minmax(0,1.28fr);
+  gap: clamp(44px, 6vw, 78px);
+}
+
+/* Desktop / tablet crossover */
+@media (max-width: 1120px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, .84fr);
+    gap: 40px;
+  }
+
+  h1 { font-size: clamp(52px, 6.2vw, 76px); }
+
+  .collab {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+
+  .story {
+    grid-template-columns: minmax(240px,.65fr) minmax(0,1.35fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .hero,
+  .split,
+  .highlight,
+  .collab,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 44px;
+    padding-top: 46px;
+  }
+
+  .hero-media {
+    width: min(100%, 610px);
+    margin-inline: auto;
+  }
+
+  .poster {
+    max-width: 460px;
+  }
+
+  .product-strip {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 52px 34px;
+  }
+
+  .product-strip .phone-wrap:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cap-list {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .arch {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px;
+  }
+
+  .arrow {
+    width: 1px;
+    height: 38px;
+    margin: auto;
+    background: linear-gradient(rgba(85,136,255,.12),#5e8dff,rgba(85,136,255,.12));
+  }
+
+  .arrow::after {
+    right: -3px;
+    top: auto;
+    bottom: -1px;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 6px solid #76a2ff;
+    border-bottom: 0;
+  }
+
+  .arch-footer {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .story-line {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .wrap { width: min(calc(100% - 26px), 1180px); }
+
+  .hero {
+    padding: 44px 0 62px;
+  }
+
+  h1 {
+    font-size: clamp(45px, 13vw, 58px);
+    line-height: 1;
+  }
+
+  .hero p,
+  .section .lead {
+    font-size: 17px;
+  }
+
+  .hero-media {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .poster,
+  .floatBadge,
+  .floatBadge2 {
+    grid-column: 1;
+  }
+
+  .floatBadge,
+  .floatBadge2 {
+    display: flex;
+    min-height: 68px;
+  }
+
+  .product-strip {
+    grid-template-columns: 1fr;
+    gap: 54px;
+  }
+
+  .product-strip .phone-wrap:last-child {
+    grid-column: auto;
+  }
+
+  .highlight {
+    padding: 26px 20px;
+  }
+
+  .cap-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cap {
+    min-height: 0;
+  }
+
+  .orbit {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    min-height: 0;
+  }
+
+  .orbit .device2,
+  .orbit .phone {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+  }
+
+  .orbit .device2 {
+    width: min(100%, 390px);
+  }
+
+  .orbit .phone {
+    width: min(78vw, 250px);
+  }
+
+  .arch-head {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .arch-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-stat {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arch-stat:last-child {
+    border-bottom: 0;
+  }
+
+  .timeline {
+    padding-right: 28px;
+  }
+
+  [dir="ltr"] .timeline {
+    padding-right: 0;
+    padding-left: 28px;
+  }
+
+  [dir="ltr"] .timeline::before {
+    right: auto;
+    left: 5px;
+  }
+
+  [dir="ltr"] .step::before {
+    right: auto;
+    left: -28px;
+  }
+
+  .footer .wrap {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 420px) {
+  .nav {
+    width: calc(100% - 16px);
+    padding: 8px 10px;
+  }
+
+  .brand span {
+    font-size: 14px;
+  }
+
+  .hero-media {
+    width: 100%;
+  }
+
+  .poster {
+    border-radius: 24px;
+  }
+
+  .problem {
+    padding: 20px 18px;
+    grid-template-columns: 32px minmax(0,1fr);
+  }
+
+  .phone {
+    max-width: 278px;
+  }
+
+  .section h2 {
+    font-size: 39px;
+  }
+
+  .footer-cta h2 {
+    font-size: 49px;
+  }
+}
+
+
+/* ===== Market opportunity / live-estimate section ===== */
+.market-grid{
+  margin-top:54px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.market-card{
+  min-width:0;
+  padding:24px 22px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:
+    radial-gradient(260px 140px at 100% 0%,rgba(79,124,255,.12),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
+  position:relative;
+  overflow:hidden;
+}
+.market-card .label{
+  color:#8794a8;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.market-card .value{
+  margin-top:13px;
+  font-size:clamp(32px,4vw,52px);
+  line-height:.95;
+  letter-spacing:-.055em;
+  font-weight:800;
+}
+.market-card .sub{
+  margin-top:12px;
+  color:#8f9bad;
+  font-size:13px;
+  line-height:1.5;
+}
+.market-card .live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:15px;
+  padding:7px 10px;
+  border:1px solid rgba(119,221,255,.18);
+  background:rgba(119,221,255,.06);
+  border-radius:999px;
+  color:#a9e9ff;
+  font-size:11px;
+}
+.live-dot{
+  width:6px;height:6px;border-radius:50%;background:#7ddfff;
+  box-shadow:0 0 14px rgba(125,223,255,.9);
+}
+.market-note{
+  margin-top:16px;
+  padding:15px 17px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  color:#8290a5;
+  font-size:12px;
+  line-height:1.55;
+}
+.market-note strong{color:#cbd5e5}
+.market-scenario{
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:30px;
+  align-items:center;
+  background:rgba(255,255,255,.018);
+}
+.market-scenario .scenario-number{
+  font-size:clamp(48px,7vw,84px);
+  line-height:.9;
+  letter-spacing:-.06em;
+  font-weight:800;
+  background:linear-gradient(110deg,#fff,#9fc0ff 55%,#78e4ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.market-scenario h3{margin:0 0 9px;font-size:22px;letter-spacing:-.025em}
+.market-scenario p{margin:0;color:#8f9bad;line-height:1.6;font-size:14px}
+.market-sources{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+.market-sources a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:#97a5bb;
+  font-size:11px;
+  background:rgba(255,255,255,.02);
+}
+.market-sources a:hover{color:#fff;background:rgba(255,255,255,.05)}
+@media(max-width:950px){
+  .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market-scenario{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .market-grid{grid-template-columns:1fr}
+  .market-card{padding:22px 19px}
+  .market-scenario{padding:22px 19px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><img src="assets/visual-01.png" alt="TaskBriefly logo"><span>TaskBriefly</span></div>
+  <div class="navlinks">
+    <a href="#why" data-he="למה" data-en="Why">למה</a>
+    <a href="#product" data-he="המוצר" data-en="Product">המוצר</a>
+    <a href="#pro" data-he="Pro" data-en="Pro">Pro</a>
+    <a href="#market" data-he="שוק" data-en="Market">שוק</a>
+    <a href="#architecture" data-he="ארכיטקטורה" data-en="Architecture">ארכיטקטורה</a>
+    <a href="#story" data-he="הסיפור" data-en="Story">הסיפור</a>
+  </div>
+  <button class="lang" id="langBtn">EN</button>
+</nav>
+
+<main>
+<section class="hero wrap">
+  <div class="reveal">
+    <div class="kicker"><span class="dot"></span><span data-he="PRODUCTIVITY · BUILT FOR REAL LIFE" data-en="PRODUCTIVITY · BUILT FOR REAL LIFE">PRODUCTIVITY · BUILT FOR REAL LIFE</span></div>
+    <h1 data-he="לא עוד רשימת משימות. <span class='grad'>מערכת אחת ליום שלך.</span>" data-en="Not another task list. <span class='grad'>One system for your day.</span>">לא עוד רשימת משימות. <span class="grad">מערכת אחת ליום שלך.</span></h1>
+    <p data-he="TaskBriefly מחברת תכנון אישי, תזכורות, לוח שנה, שיתוף ותובנות — לחוויה אחת מהירה, ברורה וטבעית." data-en="TaskBriefly brings personal planning, reminders, calendar, collaboration and insights into one fast, clear and natural experience.">TaskBriefly מחברת תכנון אישי, תזכורות, לוח שנה, שיתוף ותובנות — לחוויה אחת מהירה, ברורה וטבעית.</p>
+    <div class="actions">
+      <a class="btn primary" href="#product"><span data-he="לראות את המוצר" data-en="Explore the product">לראות את המוצר</span> ↓</a>
+      <a class="btn secondary" href="#architecture"><span data-he="ארכיטקטורה" data-en="Architecture">ארכיטקטורה</span> ↗</a>
+    </div>
+    <div class="proof">
+      <span>● <b>Local-first</b></span>
+      <span>● <b>CloudKit sharing</b></span>
+      <span>● <b>StoreKit 2</b></span>
+      <span>● <b>SwiftUI / iOS</b></span>
+    </div>
+  </div>
+
+  <div class="hero-media reveal">
+    <div class="poster"><img src="assets/visual-02.png" alt="TaskBriefly product visual"></div>
+    <div class="floatBadge"><strong data-he="היום שלך, ברור יותר." data-en="Your day, clearer.">היום שלך, ברור יותר.</strong><span data-he="משימות · זמן · אנשים · תובנות" data-en="Tasks · time · people · insights">משימות · זמן · אנשים · תובנות</span></div>
+    <div class="floatBadge floatBadge2"><strong>Private by design</strong><span data-he="Local-first + Apple services" data-en="Local-first + Apple services">Local-first + Apple services</span></div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow" data-he="THE PROBLEM" data-en="THE PROBLEM">THE PROBLEM</div>
+      <h2 data-he="כלי פרודוקטיביות הפכו לעוד דבר שצריך לנהל." data-en="Productivity tools became another thing to manage.">כלי פרודוקטיביות הפכו לעוד דבר שצריך לנהל.</h2>
+      <p class="lead" data-he="רשימות, פרויקטים, פילטרים, אפליקציות נפרדות ותיאום בוואטסאפ. במקום להוריד עומס — המשתמש מוצא את עצמו מתחזק מערכת." data-en="Lists, projects, filters, separate apps and coordination in chat. Instead of reducing cognitive load, the user ends up maintaining a system.">רשימות, פרויקטים, פילטרים, אפליקציות נפרדות ותיאום בוואטסאפ. במקום להוריד עומס — המשתמש מוצא את עצמו מתחזק מערכת.</p>
+    </div>
+    <div class="problem-list reveal">
+      <div class="problem"><div class="n">01</div><div><h3 data-he="מפוזר" data-en="Fragmented">מפוזר</h3><p data-he="משימות, תזכורות, זמן ושיתוף נמצאים במקומות שונים." data-en="Tasks, reminders, time and collaboration live in different places.">משימות, תזכורות, זמן ושיתוף נמצאים במקומות שונים.</p></div></div>
+      <div class="problem"><div class="n">02</div><div><h3 data-he="כבד מדי" data-en="Over-engineered">כבד מדי</h3><p data-he="כלים רבים מרגישים כמו Project Management גם כשצריך רק לנהל את היום." data-en="Many tools feel like project management when all you need is to manage your day.">כלים רבים מרגישים כמו Project Management גם כשצריך רק לנהל את היום.</p></div></div>
+      <div class="problem"><div class="n">03</div><div><h3 data-he="לא בנוי לחיים משותפים" data-en="Not built for shared everyday life">לא בנוי לחיים משותפים</h3><p data-he="תכנון אישי ושיתוף עם אנשים אחרים בדרך כלל מרגישים כמו שני מוצרים שונים." data-en="Personal planning and planning with others usually feel like two different products.">תכנון אישי ושיתוף עם אנשים אחרים בדרך כלל מרגישים כמו שני מוצרים שונים.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="product">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-he="THE PRODUCT" data-en="THE PRODUCT">THE PRODUCT</div>
+      <h2 data-he="תמונה אחת של מה שקורה עכשיו." data-en="One clear view of what matters now.">תמונה אחת של מה שקורה עכשיו.</h2>
+      <p class="lead" data-he="החוויה לא מתחילה מ'רשימה'. היא מתחילה מהיום של המשתמש — מה חשוב, מה מתקרב, מה משותף ואיך מתקדמים." data-en="The experience does not start with a list. It starts with the user's day — what matters, what's coming, what's shared and how progress is going.">החוויה לא מתחילה מ"רשימה". היא מתחילה מהיום של המשתמש — מה חשוב, מה מתקרב, מה משותף ואיך מתקדמים.</p>
+    </div>
+
+    <div class="product-strip">
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen"><img src="assets/visual-03.png" alt="TaskBriefly statistics screen"></div></div>
+        <div class="phone-caption"><h3 data-he="Progress, לא רעש" data-en="Progress, not noise">Progress, לא רעש</h3><p data-he="סטטיסטיקות שמציגות תמונה ברורה בלי להפוך את היום לדשבורד ארגוני." data-en="Statistics that stay clear without turning your day into an enterprise dashboard.">סטטיסטיקות שמציגות תמונה ברורה בלי להפוך את היום לדשבורד ארגוני.</p></div>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen"><img src="assets/visual-04.png" alt="TaskBriefly shared task screen"></div></div>
+        <div class="phone-caption"><h3 data-he="קטגוריות משותפות — עם אנשים או בצוות" data-en="Shared categories — with people or teams">קטגוריות משותפות — עם אנשים או בצוות</h3><p data-he="מנהלים משימות משותפות, מעדכנים יחד ונשארים מסונכרנים — לזוג, למשפחה, לחברים או לצוות." data-en="Manage shared tasks, update together and stay in sync — for couples, families, friends or teams.">מנהלים משימות משותפות, מעדכנים יחד ונשארים מסונכרנים — לזוג, למשפחה, לחברים או לצוות.</p></div>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen"><img src="assets/visual-05.png" alt="TaskBriefly Pro insights screen"></div></div>
+        <div class="phone-caption"><h3 data-he="תובנות שמסכמות את היום" data-en="Insights that summarize the day">תובנות שמסכמות את היום</h3><p data-he="לא עוד גרפים לשם גרפים — אלא הבנה של קצב, עומס והתקדמות." data-en="Not charts for the sake of charts — but a clearer understanding of pace, load and progress.">לא עוד גרפים לשם גרפים — אלא הבנה של קצב, עומס והתקדמות.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pro">
+  <div class="wrap">
+    <div class="highlight reveal">
+      <div>
+        <div class="eyebrow">TASKBRIEFLY PRO</div>
+        <div class="big-number">PRO</div>
+        <p class="lead" data-he="למשתמש שרוצה להפוך את TaskBriefly למרכז הקבוע של היום שלו." data-en="For people who want TaskBriefly to become the permanent command center for their day.">למשתמש שרוצה להפוך את TaskBriefly למרכז הקבוע של היום שלו.</p>
+      </div>
+      <div class="cap-list">
+        <div class="cap"><b data-he="ללא מגבלות" data-en="No usage limits">ללא מגבלות</b><small data-he="משימות, תזכורות ויכולות Pro בהתאם למוצר." data-en="Tasks, reminders and Pro capabilities without the Free-tier limits.">משימות, תזכורות ויכולות Pro בהתאם למוצר.</small></div>
+        <div class="cap"><b>Private iCloud Sync</b><small data-he="סנכרון אישי בין מכשירים דרך ה־CloudKit הפרטי של המשתמש." data-en="Personal multi-device sync through the user's private CloudKit space.">סנכרון אישי בין מכשירים דרך ה־CloudKit הפרטי של המשתמש.</small></div>
+        <div class="cap"><b data-he="גיבוי ושחזור" data-en="Backup & recovery">גיבוי ושחזור</b><small data-he="עותק אישי בענן והמשכיות בין מכשירים." data-en="A personal cloud copy and continuity across devices.">עותק אישי בענן והמשכיות בין מכשירים.</small></div>
+        <div class="cap"><b data-he="Good Morning Report" data-en="Good Morning Report">Good Morning Report</b><small data-he="פתיחת יום עם מספר המשימות, העומס והדברים שדורשים תשומת לב." data-en="Start the day with task count, workload and what needs attention.">פתיחת יום עם מספר המשימות, העומס והדברים שדורשים תשומת לב.</small></div>
+        <div class="cap"><b data-he="דוחות תקופתיים" data-en="Periodic reports">דוחות תקופתיים</b><small data-he="סיכומי יום, שבוע או חודש מתוך נתוני הפרודוקטיביות המקומיים." data-en="Daily, weekly or monthly summaries from local productivity data.">סיכומי יום, שבוע או חודש מתוך נתוני הפרודוקטיביות המקומיים.</small></div>
+        <div class="cap"><b data-he="Insights מתקדמים" data-en="Advanced insights">Insights מתקדמים</b><small data-he="מגמות, התקדמות והמלצות שמבוססות על אופן העבודה." data-en="Trends, progress and recommendations based on how you work.">מגמות, התקדמות והמלצות שמבוססות על אופן העבודה.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap collab">
+    <div class="reveal">
+      <div class="eyebrow" data-he="SHARED LIFE" data-en="SHARED LIFE">SHARED LIFE</div>
+      <h2 data-he="קטגוריות משותפות עם אנשים או בצוות." data-en="Shared categories with people or teams.">קטגוריות משותפות עם אנשים או בצוות.</h2>
+      <p class="lead" data-he="יוצרים קטגוריה משותפת, מזמינים אנשים או צוות, ומנהלים יחד משימות שמתעדכנות ומסתנכרנות בין המשתתפים דרך CloudKit." data-en="Create a shared category, invite people or a team, and manage tasks together with updates synchronized between participants through CloudKit.">יוצרים קטגוריה משותפת, מזמינים אנשים או צוות, ומנהלים יחד משימות שמתעדכנות ומסתנכרנות בין המשתתפים דרך CloudKit.</p>
+    </div>
+    <div class="orbit reveal">
+      <div class="device2"><div class="fake">
+        <div style="text-align:center">
+          <div style="font-size:12px;color:#728098;letter-spacing:.18em">CLOUDKIT</div>
+          <div style="font-size:32px;font-weight:760;letter-spacing:-.05em;margin-top:9px">Shared state</div>
+          <div style="font-size:13px;color:#8290a5;margin-top:8px">invite · sync · update</div>
+        </div>
+      </div></div>
+      <div class="phone"><div class="screen"><img src="assets/visual-04.png" alt="shared TaskBriefly screen"></div></div>
+      <svg class="sync-lines" viewBox="0 0 600 520" preserveAspectRatio="none">
+        <path d="M230 360 C310 300 360 220 420 180" stroke="url(#g)" stroke-width="2" fill="none" stroke-dasharray="7 9"/>
+        <defs><linearGradient id="g"><stop stop-color="#5e8dff"/><stop offset="1" stop-color="#75ddff"/></linearGradient></defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="market">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-he="LIVE MARKET SNAPSHOT" data-en="LIVE MARKET SNAPSHOT">LIVE MARKET SNAPSHOT</div>
+      <h2 data-he="שוק גדול. התנהגות שכבר קיימת. מקום למוצר פשוט יותר." data-en="A large market. An existing behavior. Room for a simpler product.">שוק גדול. התנהגות שכבר קיימת. מקום למוצר פשוט יותר.</h2>
+      <p class="lead" data-he="TaskBriefly לא צריכה לשכנע אנשים להתחיל לנהל את היום שלהם — מיליארדי אנשים כבר עושים את זה מהטלפון. ההזדמנות היא לתת להם דרך פשוטה וטבעית יותר." data-en="TaskBriefly does not need to convince people to start managing life from their phones — billions already do. The opportunity is to give them a simpler, more natural way.">TaskBriefly לא צריכה לשכנע אנשים להתחיל לנהל את היום שלהם — מיליארדי אנשים כבר עושים את זה מהטלפון. ההזדמנות היא לתת להם דרך פשוטה וטבעית יותר.</p>
+    </div>
+
+    <div class="market-grid reveal">
+      <div class="market-card">
+        <div class="label" data-he="משתמשי מובייל ייחודיים בעולם" data-en="Unique mobile users worldwide">משתמשי מובייל ייחודיים בעולם</div>
+        <div class="value" id="liveMobileUsers">5.86B</div>
+        <div class="sub" data-he="נקודת בסיס: אוקטובר 2026. DataReportal / GSMA Intelligence מדווחים על 5.86 מיליארד משתמשי מובייל ייחודיים." data-en="Baseline: October 2026. DataReportal / GSMA Intelligence report 5.86 billion unique mobile users.">נקודת בסיס: אוקטובר 2026. DataReportal / GSMA Intelligence מדווחים על 5.86 מיליארד משתמשי מובייל ייחודיים.</div>
+        <div class="live-pill"><span class="live-dot"></span><span data-he="הערכת Live לפי קצב גידול שנתי מדווח" data-en="Live estimate using reported annual growth">הערכת Live לפי קצב גידול שנתי מדווח</span></div>
+      </div>
+
+      <div class="market-card">
+        <div class="label" data-he="אקוסיסטם Apple פעיל" data-en="Active Apple ecosystem">אקוסיסטם Apple פעיל</div>
+        <div class="value">2.5B+</div>
+        <div class="sub" data-he="Apple דיווחה ב־2026 על יותר מ־2.5 מיליארד מכשירים פעילים — בסיס הפלטפורמה שעליה TaskBriefly בנויה." data-en="Apple reported more than 2.5 billion active devices in 2026 — the ecosystem TaskBriefly is built for.">Apple דיווחה ב־2026 על יותר מ־2.5 מיליארד מכשירים פעילים — בסיס הפלטפורמה שעליה TaskBriefly בנויה.</div>
+      </div>
+
+      <div class="market-card">
+        <div class="label" data-he="שוק Task Management · 2026" data-en="Task management market · 2026">שוק Task Management · 2026</div>
+        <div class="value">$4.5B</div>
+        <div class="sub" data-he="Grand View Research מעריכה את שוק תוכנות ניהול המשימות העולמי בכ־4.5 מיליארד דולר ב־2026." data-en="Grand View Research estimates the global task management software market at about $4.5B in 2026.">Grand View Research מעריכה את שוק תוכנות ניהול המשימות העולמי בכ־4.5 מיליארד דולר ב־2026.</div>
+      </div>
+
+      <div class="market-card">
+        <div class="label" data-he="צמיחה חזויה · 2026–2033" data-en="Forecast growth · 2026–2033">צמיחה חזויה · 2026–2033</div>
+        <div class="value">15.6%</div>
+        <div class="sub" data-he="CAGR חזוי, עם שוק שמוערך להגיע לכ־12.3 מיליארד דולר עד 2033." data-en="Forecast CAGR, with the market projected to reach about $12.3B by 2033.">CAGR חזוי, עם שוק שמוערך להגיע לכ־12.3 מיליארד דולר עד 2033.</div>
+      </div>
+    </div>
+
+    <div class="market-scenario reveal">
+      <div>
+        <div class="scenario-number" id="reachScenario">586K</div>
+      </div>
+      <div>
+        <h3 data-he="אפילו 0.01% מהקהל הרחב הוא כבר מאות אלפי אנשים." data-en="Even 0.01% of the broad mobile audience is hundreds of thousands of people.">אפילו 0.01% מהקהל הרחב הוא כבר מאות אלפי אנשים.</h3>
+        <p data-he="זה תרחיש המחשה בלבד, לא תחזית: 0.01% מתוך 5.86 מיליארד משתמשי מובייל ייחודיים הם בערך 586 אלף משתמשים. המטרה היא להמחיש את קנה המידה, לא לטעון שזה נתח השוק הצפוי." data-en="Illustrative scenario only, not a forecast: 0.01% of 5.86 billion unique mobile users is about 586,000 users. The point is scale, not a claim about expected market share.">זה תרחיש המחשה בלבד, לא תחזית: 0.01% מתוך 5.86 מיליארד משתמשי מובייל ייחודיים הם בערך 586 אלף משתמשים. המטרה היא להמחיש את קנה המידה, לא לטעון שזה נתח השוק הצפוי.</p>
+      </div>
+    </div>
+
+    <div class="market-note reveal">
+      <strong data-he="מה הכוונה ב־Live?" data-en="What does “Live” mean?">מה הכוונה ב־Live?</strong>
+      <span data-he=" המספר של משתמשי המובייל מחושב בדפדפן כהערכה שמתעדכנת בזמן אמת מתוך נקודת הבסיס האחרונה שפורסמה וקצב הגידול השנתי שדווח. זו אינה ספירה בזמן אמת של בני אדם." data-en=" The mobile-user number is calculated in the browser as a live estimate from the latest published baseline and reported annual growth rate. It is not a real-time census of people."> המספר של משתמשי המובייל מחושב בדפדפן כהערכה שמתעדכנת בזמן אמת מתוך נקודת הבסיס האחרונה שפורסמה וקצב הגידול השנתי שדווח. זו אינה ספירה בזמן אמת של בני אדם.</span>
+    </div>
+
+    <div class="market-sources reveal">
+      <a href="https://datareportal.com/global-digital-overview" target="_blank" rel="noopener">DataReportal ↗</a>
+      <a href="https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/" target="_blank" rel="noopener">Apple Newsroom ↗</a>
+      <a href="https://www.grandviewresearch.com/industry-analysis/task-management-software-market-report" target="_blank" rel="noopener">Grand View Research ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-he="HIGH-LEVEL ARCHITECTURE" data-en="HIGH-LEVEL ARCHITECTURE">HIGH-LEVEL ARCHITECTURE</div>
+      <h2 data-he="מהיר מקומית. ענן רק איפה שהוא מוסיף ערך." data-en="Fast locally. Cloud only where it adds value.">מהיר מקומית. ענן רק איפה שהוא מוסיף ערך.</h2>
+      <p class="lead" data-he="הארכיטקטורה היא Local-first: הליבה עובדת על המכשיר, בעוד שירותי Apple משמשים לשיתוף, סנכרון, מנויים והתראות." data-en="The architecture is local-first: the core experience runs on-device, while Apple services are used for sharing, sync, subscriptions and notifications.">הארכיטקטורה היא Local-first: הליבה עובדת על המכשיר, בעוד שירותי Apple משמשים לשיתוף, סנכרון, מנויים והתראות.</p>
+    </div>
+
+    <div class="arch-shell reveal">
+      <div class="arch-head"><span>TaskBriefly · iOS architecture</span><span>High level / current product</span></div>
+      <div class="arch">
+        <div class="node"><div class="ico">UI</div><h3>SwiftUI App</h3><p data-he="מסכי משימות, לוח שנה, התראות, תובנות, קטגוריות והגדרות." data-en="Tasks, calendar, alerts, insights, categories and settings.">מסכי משימות, לוח שנה, התראות, תובנות, קטגוריות והגדרות.</p></div>
+        <div class="arrow"></div>
+        <div class="node"><div class="ico">◈</div><h3>Local-first Core</h3><p data-he="State, לוגיקה עסקית, דוחות, תזכורות ונתוני משתמש נשארים מקומיים כברירת מחדל." data-en="State, business logic, reports, reminders and user data stay local by default.">State, לוגיקה עסקית, דוחות, תזכורות ונתוני משתמש נשארים מקומיים כברירת מחדל.</p></div>
+        <div class="arrow"></div>
+        <div class="node"><div class="ico">☁</div><h3>Apple Services</h3><p>CloudKit · iCloud · StoreKit 2 · UserNotifications · Keychain</p></div>
+      </div>
+      <div class="arch-footer">
+        <div class="arch-stat"><b>Protected local storage</b><span data-he="קבצי האפליקציה מוגנים באמצעות iOS Data Protection." data-en="App files are protected using iOS Data Protection.">קבצי האפליקציה מוגנים באמצעות iOS Data Protection.</span></div>
+        <div class="arch-stat"><b>Keychain</b><span data-he="ערכים רגישים ופרטי גישה נשמרים ב־iOS Keychain לפי הצורך." data-en="Sensitive values and credentials use iOS Keychain where appropriate.">ערכים רגישים ופרטי גישה נשמרים ב־iOS Keychain לפי הצורך.</span></div>
+        <div class="arch-stat"><b>CloudKit</b><span data-he="שיתוף בין משתתפים; ל־Pro גם sync/backup אישי ב־private database." data-en="Shared collaboration; Pro also gets personal sync/backup in the private database.">שיתוף בין משתתפים; ל־Pro גם sync/backup אישי ב־private database.</span></div>
+        <div class="arch-stat"><b>Verified Pro</b><span data-he="StoreKit 2 verified entitlements הם מקור האמת לגישת Pro." data-en="StoreKit 2 verified entitlements are the source of truth for Pro access.">StoreKit 2 verified entitlements הם מקור האמת לגישת Pro.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="wrap story">
+    <div class="story-line reveal">
+      <img class="logoLarge" src="assets/visual-01.png" alt="TaskBriefly logo">
+      <div class="eyebrow" style="margin-top:24px" data-he="FROM FRUSTRATION TO PRODUCT" data-en="FROM FRUSTRATION TO PRODUCT">FROM FRUSTRATION TO PRODUCT</div>
+      <h2 style="font-size:44px" data-he="זה התחיל מצורך אמיתי." data-en="It started with a real need.">זה התחיל מצורך אמיתי.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="step"><small data-he="01 · השירות הצבאי" data-en="01 · Military service">01 · השירות הצבאי</small><h3 data-he="יותר מדי משימות. מעט מדי בהירות." data-en="Too many tasks. Not enough clarity.">יותר מדי משימות. מעט מדי בהירות.</h3><p data-he="במהלך השירות הצבאי, בתפקיד ראש צוות, נדרשתי לנהל הרבה משימות, סדרי עדיפויות ואחריות במקביל." data-en="During military service as a team leader, I had to manage many tasks, priorities and responsibilities at the same time.">במהלך השירות הצבאי, בתפקיד ראש צוות, נדרשתי לנהל הרבה משימות, סדרי עדיפויות ואחריות במקביל.</p></div>
+      <div class="step"><small data-he="02 · התסכול" data-en="02 · The frustration">02 · התסכול</small><h3 data-he="ניסיתי כלים קיימים — אבל אף אחד לא הרגיש נכון." data-en="I tried existing tools — none felt right.">ניסיתי כלים קיימים — אבל אף אחד לא הרגיש נכון.</h3><p data-he="חיפשתי תוכנה שתתאים לצורת העבודה שלי, אבל לא מצאתי משהו שנתן את השילוב של פשטות, שליטה ונראות שחיפשתי." data-en="I looked for software that matched the way I worked, but couldn't find the mix of simplicity, control and clarity I needed.">חיפשתי תוכנה שתתאים לצורת העבודה שלי, אבל לא מצאתי משהו שנתן את השילוב של פשטות, שליטה ונראות שחיפשתי.</p></div>
+      <div class="step"><small data-he="03 · Windows / Python" data-en="03 · Windows / Python">03 · Windows / Python</small><h3 data-he="אז בניתי את הפתרון הראשון בעצמי." data-en="So I built the first solution myself.">אז בניתי את הפתרון הראשון בעצמי.</h3><p data-he="הגרסה הראשונה של TaskBriefly התחילה כאפליקציית Windows שכתבתי ב־Python כדי לפתור את הבעיה עבור עצמי." data-en="The first version of TaskBriefly started as a Windows application I wrote in Python to solve the problem for myself.">הגרסה הראשונה של TaskBriefly התחילה כאפליקציית Windows שכתבתי ב־Python כדי לפתור את הבעיה עבור עצמי.</p></div>
+      <div class="step"><small data-he="04 · iOS" data-en="04 · iOS">04 · iOS</small><h3 data-he="הרעיון הפך למוצר." data-en="The idea became a product.">הרעיון הפך למוצר.</h3><p data-he="בהמשך הרחבתי את הקונספט לגרסת iOS מלאה — עם חוויה מקומית ומהירה, שיתוף דרך iCloud, Pro, סנכרון, דוחות ותובנות." data-en="The concept later evolved into a full iOS product — with a fast local experience, iCloud collaboration, Pro, sync, reports and insights.">בהמשך הרחבתי את הקונספט לגרסת iOS מלאה — עם חוויה מקומית ומהירה, שיתוף דרך iCloud, Pro, סנכרון, דוחות ותובנות.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <div class="wrap reveal">
+    <div class="eyebrow">TASKBRIEFLY</div>
+    <h2 data-he="פחות לנהל את הכלי. <span class='grad'>יותר לנהל את היום.</span>" data-en="Less managing the tool. <span class='grad'>More managing your day.</span>">פחות לנהל את הכלי. <span class="grad">יותר לנהל את היום.</span></h2>
+    <p data-he="Personal planning, shared life and useful insights — בתוך חוויה אחת שנבנתה סביב החיים עצמם." data-en="Personal planning, shared life and useful insights — in one experience built around real life.">Personal planning, shared life and useful insights — בתוך חוויה אחת שנבנתה סביב החיים עצמם.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap"><span>© 2026 TaskBriefly</span><span>SwiftUI · CloudKit · StoreKit 2 · Local-first</span></div></footer>
+
+<script>
+const btn=document.getElementById('langBtn');
+let current='he';
+function applyLang(lang){
+  current=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='he'?'rtl':'ltr';
+  document.querySelectorAll('[data-he]').forEach(el=>{
+    el.innerHTML=el.getAttribute('data-'+lang);
+  });
+  btn.textContent=lang==='he'?'EN':'HE';
+}
+btn.addEventListener('click',()=>applyLang(current==='he'?'en':'he'));
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const poster=document.querySelector('.poster');
+
+// Live market estimate: based on DataReportal's October 2026 baseline
+// of 5.86B unique mobile users and +98M users over the prior 12 months.
+// This is an interpolation / estimate, not a real-time census.
+(function(){
+  const el = document.getElementById('liveMobileUsers');
+  const scenario = document.getElementById('reachScenario');
+  if(!el) return;
+
+  const baseUsers = 5.86e9;
+  const annualIncrease = 98e6;
+  const baseDate = new Date('2026-10-01T00:00:00Z').getTime();
+  const yearMs = 365.2425 * 24 * 60 * 60 * 1000;
+
+  function compact(n){
+    if(n >= 1e9) return (n/1e9).toFixed(3).replace(/0+$/,'').replace(/\.$/,'') + 'B';
+    if(n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
+    if(n >= 1e3) return Math.round(n/1e3) + 'K';
+    return Math.round(n).toLocaleString();
+  }
+
+  function updateMarket(){
+    const elapsed = Math.max(0, Date.now() - baseDate);
+    const estimated = baseUsers + annualIncrease * (elapsed / yearMs);
+    el.textContent = compact(estimated);
+    if(scenario) scenario.textContent = compact(estimated * 0.0001);
+  }
+  updateMarket();
+  setInterval(updateMarket, 1000);
+})();
+
+</script>
+</body>
+</html>
