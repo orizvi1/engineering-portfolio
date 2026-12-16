@@ -6,14 +6,21 @@ I build and explore software, infrastructure, and security-focused systems. Befo
 
 **[Explore my portfolio website](https://orizvi1.github.io/engineering-portfolio/)** · [LinkedIn](https://www.linkedin.com/in/ori-zvi-b53969277) · [Contact](mailto:ori3576678@gmail.com)
 
+## Live project presentations
+
+The original polished landing pages have been preserved in this public showcase, with interactive demos and original imagery. The underlying products and team repositories remain private.
+
+- **[TaskBriefly — original product showcase](sites/taskbriefly/index.html)**
+- **[CentralBrief — original presentation site](sites/centralbrief/index.html)**
+
 ## Selected projects
 
-### 01 — [TaskBriefly](projects/taskbriefly.md)
+### 01 — [TaskBriefly](projects/taskbriefly.md) · [Interactive landing page](sites/taskbriefly/index.html)
 **Independent product · Python · SQLite · SwiftUI · CloudKit · StoreKit 2**
 
 I built the original Windows app independently with Python and SQLite, then directed its transition into a SwiftUI productivity app for iPhone and iPad using AI-assisted implementation, technical planning, code review and QA. Engineering areas include local-first persistence, CloudKit personal sync and collaboration, verified subscriptions, reminders, widgets, and on-device analytics.
 
-### 02 — [CentralBrief](projects/centralbrief.md)
+### 02 — [CentralBrief](projects/centralbrief.md) · [Interactive landing page](sites/centralbrief/index.html)
 **Three-person project · Python · FastAPI · PostgreSQL · Render · SwiftUI**
 
 A platform for organizing official macroeconomic data, including CPI, PPI and labor reports, and making it more understandable. My responsibility is the **deterministic, rule-based analysis agent** and its secure backend integration. The platform includes official BLS data ingestion, PostgreSQL, a FastAPI API, Render staging and a SwiftUI client. I do not claim sole ownership of team components.
