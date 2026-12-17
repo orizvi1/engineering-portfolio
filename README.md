@@ -34,7 +34,7 @@ Early-stage experiments with local AI models, tool calling and desktop UI. My lo
 
 - **Languages:** Python, C, C++, C#, Java, SQL
 - **Application development:** SwiftUI, SQLite, REST APIs, FastAPI, PostgreSQL
-- **Enterprise experience:** Networking, DNS, DHCP, VLANs, Active Directory, monitoring, troubleshooting, technical leadership
+- **Enterprise experience:** Networking, DNS, DHCP, VLANs, Active Directory, troubleshooting, technical leadership
 - **Currently learning:** AI agents, Ollama, software security, cloud and DevOps
 
 ## Code and confidentiality
