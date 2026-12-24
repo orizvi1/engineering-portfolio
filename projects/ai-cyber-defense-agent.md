@@ -1,55 +1,55 @@
-# AI Cyber Defense Agent
+# AI Monitoring & Cyber Defense Agent
 
-**Independent learning project · Early development**  
-**Technologies:** Python, Ollama, Qwen2.5, tool calling, PySide6
+**Personal home-lab project · Working prototype, ongoing development**
 
-[← Back to portfolio](../README.md) · [Portfolio website](../index.html#ai-agent)
+[← Back to portfolio](../README.md) · [Portfolio presentation](../index.html#ai-agent)
 
-## The idea
+## Problem
 
-I'm learning to design and build local AI agents, with a long-term interest in defensive cybersecurity automation.
+A monitoring alert identifies that a system needs attention, but a human still needs context: what changed, which metric triggered the event, and what evidence supports the next step.
 
-The goal is to explore a system that can analyze authorized security telemetry and eventually support detection and carefully controlled responses to threats such as **DDoS, SQL injection, and prompt injection**.
+I am building a local, defensive AI-assisted monitoring prototype to turn alerts into structured, explainable triage summaries. The project runs in a personal lab, not on a production or military network.
 
-**This is a development goal, not a working attack-prevention product.**
+## Architecture
 
-## What I have explored
-
-- Python conversation loop using `ollama.chat`.
-- Local **Qwen2.5 3B** model through Ollama.
-- Conversation history and system instructions.
-- Simple Python tool calling and tool-result handling.
-- Early PySide6 desktop interface experiments.
-- Learning the differences between conversational applications and tool-using agents.
-
-## Current experiment
-
-```text
-User request
-    |
-    v
-Python app + conversation context
-    |
-    v
-Ollama / local language model
-    |
-    v
-Tool call -> authorized Python function
-    |
-    v
-Tool result returned to model
+```mermaid
+flowchart LR
+    A["Windows host<br/>Zabbix Agent 2"] --> B["Zabbix<br/>PostgreSQL"]
+    B --> C["Python service<br/>Zabbix API"]
+    C --> D["SQLite<br/>alert history"]
+    C --> E["Ollama<br/>Qwen2.5 3B"]
+    E --> F["Structured JSON<br/>validation"]
+    F --> G["Human review"]
 ```
 
-## Planned cybersecurity roadmap
+## What I have built and tested so far
 
-1. Gather test security logs in an isolated, authorized lab.
-2. Add explainable rule-based anomaly/injection detectors.
-3. Use the agent to summarize findings and correlate events.
-4. Propose human-reviewed mitigations before any disruptive action.
-5. Evaluate detection quality, false positives, prompt injection resistance, and tool permission boundaries.
+- Set up a local Zabbix environment using Docker and PostgreSQL, with Zabbix Agent 2 on a Windows host.
+- Retrieved live host telemetry through the Zabbix API in Python, including resource, network and availability metrics.
+- Explored multithreaded data collection and SQLite alert-history persistence.
+- Integrated a local Qwen2.5 3B model through Ollama to analyze events and produce structured fields such as severity, category, evidence and reasoning.
+- Worked on Pydantic validation of generated JSON and continue to test response reliability and edge cases.
 
-## Honest development status
+## Engineering decisions
 
-This is currently an **early learning prototype**. I have **not** implemented or validated production-grade DDoS prevention, SQL injection blocking, or prompt injection defense.
+| Decision | Why |
+|---|---|
+| Zabbix collects telemetry | Keep monitoring separate from AI-generated analysis. |
+| Python uses an API | Make data collection and analysis testable independently. |
+| SQLite stores history | Keep a lightweight local record for investigation. |
+| Local model | Learn how to analyze telemetry without sending it to a hosted model. |
+| Structured output + human review | Make results easier to validate and avoid treating a model response as a trusted security decision. |
 
-No source repository for a production cybersecurity product is claimed.
+## Example workflow
+
+When a monitored host reports an unusual resource or availability event, the service retrieves the relevant metrics, saves the event context, and asks the local model for a structured summary. The intended operator can then review the evidence, investigate the underlying issue and choose the next step.
+
+## Next steps
+
+- Expand repeatable tests for malformed model output, missing telemetry and false positives.
+- Improve alert correlation and build a clear operator-facing dashboard.
+- Evaluate latency, consistency and the accuracy of event classification.
+- Keep any potential remediation human-approved and limited to an authorized lab.
+
+**Current scope:** monitoring and assisted triage. This is not a production security product, and it does not claim validated attack prevention, autonomous remediation, or commercial deployment.
+
