@@ -1,46 +1,87 @@
-# Ori Zvi — Engineering Portfolio
+# Ori Zvi
 
-**Computer Science Student | Software Engineering · Cybersecurity · Cloud & DevOps**
+**Computer Science student | Software development · Backend · Cybersecurity · Automation**
 
-I build and explore software, infrastructure, and security-focused systems. Before beginning my degree, I taught myself programming and created a Windows productivity application. During my IDF Mamram service, I gained hands-on enterprise systems experience and led a technical team.
+I build practical software, work through technical problems, and enjoy turning ideas into usable products. I am a second-year B.Sc. Computer Science student, a former IDF Mamram systems and network administrator and technical team lead, and the developer behind an iOS app published on the App Store.
 
-**[Explore my portfolio website](https://orizvi1.github.io/engineering-portfolio/)** · [LinkedIn](https://www.linkedin.com/in/ori-zvi-b53969277) · [Contact](mailto:ori3576678@gmail.com)
+**Open to student positions** in software engineering, QA automation, defensive cybersecurity, monitoring and cloud infrastructure.
 
-## Live project presentations
+[![Portfolio](https://img.shields.io/badge/Portfolio-Selected%20work-146D70?style=flat-square)](https://github.com/orizvi1/engineering-portfolio) [![TaskBriefly](https://img.shields.io/badge/TaskBriefly-App%20Store-007AFF?style=flat-square)](https://apps.apple.com/il/app/taskbriefly/id6809601991) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ori%20Zvi-0A66C2?style=flat-square)](https://www.linkedin.com/in/ori-zvi-b53969277)
 
-The original polished landing pages have been preserved in this public showcase, with interactive demos and original imagery. The underlying products and team repositories remain private.
+## Featured engineering work
 
-- **[TaskBriefly — original product showcase](sites/taskbriefly/index.html)**
-- **[CentralBrief — original presentation site](sites/centralbrief/index.html)**
+<table>
+<tr>
+<td width="50%">
 
-## Selected projects
+### 01 · TaskBriefly
 
-### 01 — [TaskBriefly](projects/taskbriefly.md) · [Interactive landing page](sites/taskbriefly/index.html)
-**Independent product · Python · SQLite · SwiftUI · CloudKit · StoreKit 2**
+**Published product | Independent desktop development**
 
-I built the original Windows app independently with Python and SQLite, then directed its transition into a SwiftUI productivity app for iPhone and iPad using AI-assisted implementation, technical planning, code review and QA. Engineering areas include local-first persistence, CloudKit personal sync and collaboration, verified subscriptions, reminders, widgets, and on-device analytics.
+<a href="https://apps.apple.com/il/app/taskbriefly/id6809601991"><img src="sites/taskbriefly/assets/visual-02.png" alt="TaskBriefly product showcase" width="100%"></a>
 
-### 02 — [CentralBrief](projects/centralbrief.md) · [Interactive landing page](sites/centralbrief/index.html)
-**Three-person project · Python · FastAPI · PostgreSQL · Render · SwiftUI**
+Built the original Windows application independently with **Python and SQLite**. Led its evolution into a released iPhone/iPad app through technical planning, AI-assisted implementation, code review, QA and release preparation.
 
-A platform for organizing official macroeconomic data, including CPI, PPI and labor reports, and making it more understandable. My responsibility is the **deterministic, rule-based analysis agent** and its secure backend integration. The platform includes official BLS data ingestion, PostgreSQL, a FastAPI API, Render staging and a SwiftUI client. I do not claim sole ownership of team components.
+**Focus:** application logic, persistence, UI, iCloud collaboration, subscriptions and release testing.
 
-### 03 — [AI Cyber Defense Agent](projects/ai-cyber-defense-agent.md)
-**Personal learning project · Python · Ollama · Qwen2.5 · Tool calling**
+**[App Store ↗](https://apps.apple.com/il/app/taskbriefly/id6809601991) · [Technical case study](projects/taskbriefly.md) · [Presentation](sites/taskbriefly/index.html)**
 
-Early-stage experiments with local AI models, tool calling and desktop UI. My long-term goal is to explore **defensive** log analysis, suspicious activity detection and responses to DDoS, SQL injection and prompt injection in authorized test environments. This is **not** a deployed attack prevention system.
+</td>
+<td width="50%">
 
-## Focus areas
+### 02 · CentralBrief
 
-- **Languages:** Python, C, C++, C#, Java, SQL
-- **Application development:** SwiftUI, SQLite, REST APIs, FastAPI, PostgreSQL
-- **Enterprise experience:** Networking, DNS, DHCP, VLANs, Active Directory, troubleshooting, technical leadership
-- **Currently learning:** AI agents, Ollama, software security, cloud and DevOps
+**Team project | In development**
 
-## Code and confidentiality
+A platform for organizing official macroeconomic data into structured reports.
 
-This public repository contains **portfolio content only**: public-facing project descriptions, diagrams and case studies. The TaskBriefly and CentralBrief source repositories remain private. No product source code, credentials, secrets or proprietary configuration is shared here. CentralBrief is a team project; details are limited to non-sensitive high-level descriptions.
+My workstream is the **Python deterministic analysis agent**, its design and secure integration with a **FastAPI** backend. The team architecture uses **PostgreSQL**, official BLS data, Render and SwiftUI.
 
-**Seeking student/part-time opportunities** in software development, backend, cybersecurity, DevOps, and cloud engineering.
+**Focus:** backend contracts, rule-based analysis, structured data, API integration and architecture.
 
-**Contact:** [ori3576678@gmail.com](mailto:ori3576678@gmail.com) | [LinkedIn](https://www.linkedin.com/in/ori-zvi-b53969277)
+**[Technical case study](projects/centralbrief.md) · [Product presentation](sites/centralbrief/index.html)**
+
+*Three-person team; end-to-end staging agent deployment and verification are ongoing.*
+
+</td>
+</tr>
+</table>
+
+### 03 · AI Cyber Defense Agent
+
+**Personal learning prototype | Early development**
+
+Exploring local language models and Python tool calling with **Ollama**, Qwen2.5 and a desktop UI. The long-term focus is defensive security telemetry, explainable event detection and human-reviewed responses in an authorized lab.
+
+**[Technical case study and roadmap](projects/ai-cyber-defense-agent.md)**
+
+*This is a learning experiment, not a deployed security product.*
+
+## Technical skills
+
+| Area | Technologies and experience |
+|---|---|
+| Programming | Python · C · C++ · C# · Java · SQL |
+| Backend & data | FastAPI · REST APIs · PostgreSQL · SQLite |
+| Application development | SwiftUI · AI-assisted development · code review · testing |
+| Enterprise IT | Active Directory · SCCM · VMware · Hyper-V · connectivity and system troubleshooting |
+| Academic foundations | Object-oriented programming · data structures · algorithms · databases |
+| Currently learning | Zabbix · Grafana · Splunk · Linux · cloud infrastructure · defensive AI agents |
+
+## Professional background
+
+**IDF Mamram · Systems and network administrator / Technical team lead · 2023–2026**
+
+Hands-on enterprise IT and incident troubleshooting, account and permission management, endpoint workflows, virtualization exposure, and technical team leadership. This experience complements my personal software projects and Computer Science studies.
+
+## How I approach engineering
+
+- Start with the problem, define requirements, and keep the scope clear.
+- Build, test, debug, and document the solution rather than relying on generated code without review.
+- Distinguish personal implementations, team contributions, and work still in development.
+
+## About this repository
+
+The public portfolio contains project case studies and presentation material. The proprietary TaskBriefly and team-owned CentralBrief source repositories remain private. No credentials, private configuration or confidential product source are published here.
+
+**[LinkedIn](https://www.linkedin.com/in/ori-zvi-b53969277) · [Email](mailto:ori3576678@gmail.com)**
