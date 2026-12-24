@@ -3,7 +3,7 @@
 **Independent software product · Desktop to iOS**  
 **Technologies:** Python, SQLite, SwiftUI, CloudKit, CKShare, StoreKit 2, WidgetKit
 
-[← Back to portfolio](../README.md) · [Portfolio website](../index.html#taskbriefly)
+[← Back to portfolio](../README.md) · [Download on the App Store](https://apps.apple.com/il/app/taskbriefly/id6809601991) · [Product presentation](../sites/taskbriefly/index.html)
 
 ## The problem
 
@@ -42,6 +42,10 @@ TaskStore (state + orchestration)
 ## My contribution
 
 I wrote the original Python and SQLite desktop version independently. For the iOS product I led the technical direction, planning, AI-assisted implementation workflow, review, testing, and release preparation.
+
+## Release evidence
+
+TaskBriefly is published for iPhone and iPad. The [public App Store listing](https://apps.apple.com/il/app/taskbriefly/id6809601991) shows the released application and its version history. This is a shipped product, not just a design concept.
 
 ## Source-code availability
 
