@@ -2,9 +2,9 @@
 
 **Computer Science student | Software development · Backend · Cybersecurity · Automation**
 
-I build practical software, work through technical problems, and enjoy turning ideas into usable products. I am a second-year B.Sc. Computer Science student, a former IDF Mamram systems and network administrator and technical team lead, and the developer behind an iOS app published on the App Store.
+I am a second-year B.Sc. Computer Science student (expected graduation: 2028) with enterprise systems experience, hands-on Python and SQL projects, and a published iOS app. My focus is building reliable software, automating workflows and applying AI to practical engineering problems. Previously, I served as a systems and network administrator and technical team lead in IDF Mamram.
 
-**Open to student positions** in software engineering, QA automation, defensive cybersecurity, monitoring and cloud infrastructure.
+**Open to student positions** in software engineering, QA automation, defensive cybersecurity, observability, AI agents and cloud infrastructure.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Selected%20work-146D70?style=flat-square)](https://github.com/orizvi1/engineering-portfolio) [![TaskBriefly](https://img.shields.io/badge/TaskBriefly-App%20Store-007AFF?style=flat-square)](https://apps.apple.com/il/app/taskbriefly/id6809601991) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ori%20Zvi-0A66C2?style=flat-square)](https://www.linkedin.com/in/ori-zvi-b53969277)
 
@@ -47,15 +47,17 @@ My workstream is the **Python deterministic analysis agent**, its design and sec
 </tr>
 </table>
 
-### 03 · AI Cyber Defense Agent
+### 03 · AI Monitoring & Cyber Defense Agent
 
-**Personal learning prototype | Early development**
+**Personal home lab | Working prototype in development**
 
-Exploring local language models and Python tool calling with **Ollama**, Qwen2.5 and a desktop UI. The long-term focus is defensive security telemetry, explainable event detection and human-reviewed responses in an authorized lab.
+An AI-assisted monitoring prototype that retrieves live Windows telemetry from **Zabbix** using a **Python API integration**. It uses a local Ollama/Qwen2.5 model for structured event analysis, with SQLite alert history and ongoing JSON validation and reliability testing.
 
-**[Technical case study and roadmap](projects/ai-cyber-defense-agent.md)**
+**Focus:** monitoring, defensive triage, structured AI outputs, Docker, PostgreSQL, multithreading and data persistence. Human review remains central.
 
-*This is a learning experiment, not a deployed security product.*
+**[Architecture, implementation and roadmap](projects/ai-cyber-defense-agent.md)**
+
+*Personal lab only. No production deployment or automated security mitigation is claimed.*
 
 ## Technical skills
 
@@ -66,7 +68,8 @@ Exploring local language models and Python tool calling with **Ollama**, Qwen2.5
 | Application development | SwiftUI · AI-assisted development · code review · testing |
 | Enterprise IT | Active Directory · SCCM · VMware · Hyper-V · connectivity and system troubleshooting |
 | Academic foundations | Object-oriented programming · data structures · algorithms · databases |
-| Currently learning | Zabbix · Grafana · Splunk · Linux · cloud infrastructure · defensive AI agents |
+| Monitoring & AI lab | Zabbix · Docker · Ollama · Qwen2.5 · Pydantic (validation experiments) · Python APIs |
+| Currently learning | Grafana · Splunk · Linux · cloud infrastructure · defensive AI agents |
 
 ## Professional background
 
